@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Scan</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="top">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="scan" aria-selected="true"></button>
+      <button role="tab" data-tab="summary" aria-selected="false"></button>
+      <button role="tab" data-tab="criteria" aria-selected="false"></button>
+    </nav>
+    <div class="tools" id="scanTools">
+      <label class="switch"><input type="checkbox" id="hl" checked><span id="hlLabel"></span></label>
+      <button id="rescan" class="ghost"></button>
+    </div>
+  </header>
+
+  <main id="scanView"></main>
+  <main id="summaryView" hidden></main>
+  <main id="criteriaView" hidden></main>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
