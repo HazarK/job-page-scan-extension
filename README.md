@@ -4,9 +4,9 @@ A Chrome extension that reads the job post you're looking at **when you click it
 
 ## Install (personal use)
 
-1. Unzip this folder somewhere you'll keep it.
+1. Download or clone this repo somewhere you'll keep it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the `job-scan` folder.
+3. Click **Load unpacked** and choose the folder you downloaded (`job-page-scan-extension`).
 4. Pin it: click the puzzle icon in the toolbar → pin **Job Scan**.
 
 After changing any file, press the ↻ reload button on the Job Scan card in `chrome://extensions`.
