@@ -69,4 +69,4 @@ Structure:
 - `src/strings.js`: all interface text, for adding German later
 - `sidepanel.*`: the panel UI
 
-See `CHANGELOG.md` for what changed in each version, `CONTEXT.md` for the glossary and `docs/adr/` for decisions. The product requirements document is kept separately: https://claude.ai/artifact/Gb3wnXKWR5yPRYyit86Vgu
+See `CHANGELOG.md` for what changed in each version, `CONTEXT.md` for the glossary and `docs/adr/` for decisions. The product requirements document is available on request.
