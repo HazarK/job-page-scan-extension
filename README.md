@@ -1,6 +1,47 @@
 # Job Scan
 
-A Chrome extension that reads the job post you're looking at **when you click its icon**, and tells you whether it fits your Criteria. It saves nothing about the jobs you scan unless you click **Save for later**, which adds a normal Chrome bookmark. Only your Criteria and your chosen bookmark folder are saved, in this browser. See `CONTEXT.md` for the terms and `docs/adr/` for the decisions behind it.
+**One click on a job post tells you whether it fits you, and shows the sentence behind every answer.**
+A Chrome extension that runs entirely in your browser and stores nothing about the jobs you look at.
+I built it for my own job search and use it daily.
+
+## The problem
+
+Job posts bury the facts that decide whether to apply (salary, remote or not, language level, visa, contract type) in long text, and every job board lays them out differently. Checking each post against the same personal requirements is slow and repetitive, especially when searching in Germany across English and German posts.
+
+## What it does
+
+- **Verdict in one click:** *Fits*, *Partly fits* or *Doesn't fit*, judged against your own Criteria (salary, work mode, location, experience, languages, visa, contract), each marked Required or Preferred.
+- **Summary:** the post cut down to the role, requirements, concrete benefits, tech stack and interview process, in English or German posts.
+- **Answers you can check:** every fact has an ⓘ that shows the sentence it was read from, and **Show on page** jumps to it. Must-have and Deal-breaker words are highlighted in the post.
+
+Works on LinkedIn, Personio, Greenhouse, Lever, Ashby and jobs embedded in company career pages, and on any other site with less precision.
+
+<!-- Screenshot: the side panel next to a real job post, with the Verdict visible -->
+
+## Key product decisions
+
+| Decision | Chosen | Instead of | Why |
+| --- | --- | --- | --- |
+| How posts are read | Keyword rules | AI | Job text never leaves the browser, and every answer can point to its sentence (see below) |
+| What is stored | Your Criteria only | Job history | Privacy by default; history only ever as an opt-in ([ADR 0001](docs/adr/0001-store-nothing-about-job-posts-by-default.md)) |
+| Scope | Single job posts | Search result lists | Do one job well before filtering many |
+| When the post doesn't say | Counted as Unknown, never lowers the Verdict | Treated as a miss | Many posts leave out salary or visa; a miss would hide good jobs |
+| Importance | Required or Preferred per Criterion | All equal | A missing nice-to-have shouldn't rule a job out |
+
+The full reasoning, rules and decision log are in the **[product requirements document](docs/PRD.md)**.
+
+## Why rules, not AI (yet)
+
+Reading with rules keeps every job post on your computer, costs nothing, answers instantly and makes each answer traceable to a sentence. The trade-off is that rules can't read meaning: "no overtime" still contains "overtime", so Deal-breakers always show their sentence for you to judge. The roadmap adds AI as an opt-in **Deep Scan**, preferably with Chrome's on-device model so the text still doesn't leave the browser.
+
+## How it was built
+
+- **Ten releases, each driven by real use** ([changelog](CHANGELOG.md)). For example: LinkedIn's signed-in layout has no title heading and scrambled class names, so v0.5.1–0.5.2 find the job header and location by their shape instead of the page's code.
+- **Tested:** 17 unit tests for the Facts, Verdict rules, Summary and bookmarks, plus 2 browser tests that load the extension in Chrome.
+- **Privacy and security by design:** no server, no network calls, no third-party libraries; a page is read only after a click. A security review checked for remote code and HTML injection and tested 60,000-character hostile inputs.
+- **Shared language:** the same terms are used in the code, the interface and the docs ([glossary](CONTEXT.md)).
+
+---
 
 ## Install (personal use)
 
@@ -20,7 +61,7 @@ After changing any file, press the ↻ reload button on the Job Scan card in `ch
 5. Click **Show on page** next to any result to jump to the sentence it came from.
 6. Click **Save for later** to bookmark the job. The first time, pick or create a bookmark folder; change it any time at the bottom of the Criteria tab.
 
-Saved bookmarks get a clean link (LinkedIn search links become `linkedin.com/jobs/view/<id>`, tracking removed) and a name like `✓ Fits · Product Analyst Lead – Yazio`. If a job is already bookmarked, the panel says where, with a Remove button.
+Saved bookmarks get a clean link (LinkedIn search links become `linkedin.com/jobs/view/<id>`, tracking removed) and a name like `✓ Fits · Product Analyst Lead – Example GmbH`. If a job is already bookmarked, the panel says where, with a Remove button.
 
 Permissions: read the current tab (only after you click), optional access to job boards and hiring tools (asked the first time you press Scan in the panel or allow embedded jobs), show the side panel, store your Criteria, and add bookmarks (Chrome shows this as "Read and change your bookmarks").
 
@@ -51,7 +92,7 @@ Rules in short:
 ## Development
 
 ```
-npm test                                # Facts, Verdict and bookmark unit tests (Node 20+)
+npm test                                # 17 unit tests: Facts, Verdict rules, Summary, bookmarks (Node 20+)
 node test/e2e.mjs <chrome> <dir>        # loads the extension in Chrome: scans, highlights, tabs, Save for later
 node test/e2e-embed.mjs <chrome> <dir>  # an Ashby job embedded in a careers page, with and without access
 ```
@@ -69,4 +110,4 @@ Structure:
 - `src/strings.js`: all interface text, for adding German later
 - `sidepanel.*`: the panel UI
 
-See `CHANGELOG.md` for what changed in each version, `CONTEXT.md` for the glossary and `docs/adr/` for decisions. The product requirements document is available on request.
+See [`CHANGELOG.md`](CHANGELOG.md) for what changed in each version, [`CONTEXT.md`](CONTEXT.md) for the glossary, [`docs/adr/`](docs/adr/) for decisions and [`docs/PRD.md`](docs/PRD.md) for the product requirements.
