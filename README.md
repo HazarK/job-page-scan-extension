@@ -2,7 +2,7 @@
 
 **One click on a job post tells you whether it fits you, and shows the sentence behind every answer.**
 A Chrome extension that runs entirely in your browser and stores nothing about the jobs you look at.
-I built it for my own job search and use it daily.
+I built it for my own job search and use it daily. **[Download v0.7.0](https://github.com/HazarK/job-page-scan-extension/releases/latest)** and install it in about a minute ([how](#install-about-1-minute)).
 
 ## The problem
 
@@ -52,14 +52,14 @@ Reading with rules keeps every job post on your computer, costs nothing, answers
 
 ---
 
-## Install (personal use)
+## Install (about 1 minute)
 
-1. Download or clone this repo somewhere you'll keep it.
+1. Download **job-scan-0.7.0.zip** from the [latest release](https://github.com/HazarK/job-page-scan-extension/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the folder you downloaded (`job-page-scan-extension`).
+3. Click **Load unpacked** and choose the unzipped `job-scan` folder.
 4. Pin it: click the puzzle icon in the toolbar → pin **Job Scan**.
 
-After changing any file, press the ↻ reload button on the Job Scan card in `chrome://extensions`.
+Working on the code instead? Clone this repo and choose its folder in step 3. After changing any file, press the ↻ reload button on the Job Scan card in `chrome://extensions`.
 
 ## Use
 
