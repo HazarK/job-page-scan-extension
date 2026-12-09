@@ -16,7 +16,16 @@ Job posts bury the facts that decide whether to apply (salary, remote or not, la
 
 Works on LinkedIn, Personio, Greenhouse, Lever, Ashby and jobs embedded in company career pages, and on any other site with less precision.
 
-<!-- Screenshot: the side panel next to a real job post, with the Verdict visible -->
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/scan-panel.png" width="320" alt="Job Scan side panel: a Product Manager post rated Fits, with the Criteria it met and the Facts read from the post, each with an ⓘ for its source sentence"></td>
+    <td align="center"><img src="docs/images/criteria-panel.png" width="320" alt="Criteria tab: minimum salary, work modes, locations, experience, languages, visa and contract types, each set to Required or Preferred"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>A scan: Verdict, your Criteria, and the Facts with their sources (ⓘ)</sub></td>
+    <td align="center"><sub>Criteria: each one Required or Preferred, saved only in your browser</sub></td>
+  </tr>
+</table>
 
 ## Key product decisions
 
